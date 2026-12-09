@@ -4,12 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Validatie</title>
-    <!-- <link rel="stylesheet" href="../../styles/style.css"> -->
+    <link rel="stylesheet" href="../../styles/validatie.css" />
   </head>
   <body>
     <form>
-      <label><input type="search" required /></label>
-      <button type="submit">Verzenden</button>
+      <fieldset>
+        <label>zoeken<input type="search" required /></label>
+        <button type="submit">Verzenden</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Radio's</legend>
+        <label>radio 1<input type="radio" name="radio" required /></label>
+        <label>radio 2<input type="radio" name="radio" required /></label>
+        <label>radio 3<input type="radio" name="radio" required /></label>
+        <button type="submit">verzenden</button>
+      </fieldset>
     </form>
+
+    <script>
+        let inputElement = document.querySelector('input')
+
+        inputElement.addEventListener('invalid', function(event) {
+            inputElement.setCustomValidity('Niet Leeg Laten')
+        })
+        inputElement.addEventListener('input', function(event) {
+            inputElement.setCustomValidity('')
+        })
+    </script>
   </body>
 </html>

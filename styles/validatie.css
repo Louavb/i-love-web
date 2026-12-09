@@ -1,0 +1,9 @@
+input {
+    &:user-valid {
+        background-color: green;
+    }
+
+    &:user-invalid {
+        background-color: red;
+    }
+}
